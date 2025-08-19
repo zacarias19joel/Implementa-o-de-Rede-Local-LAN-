@@ -1,0 +1,262 @@
+!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: Implementação de Rede Local por Zacarias F. de Oliveira</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .kpi-number {
+            font-weight: 900;
+            color: #118AB2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .flowchart-node {
+            border: 2px solid #073B4C;
+            background-color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+        .flowchart-line {
+            background-color: #073B4C;
+            position: absolute;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-5xl font-black text-gray-900">Implementação de Rede Local (LAN)</h1>
+            <p class="mt-4 text-lg text-gray-600">Um estudo de caso visual por <span class="font-semibold text-[#118AB2]">Zacarias Fernando de Oliveira</span></p>
+        </header>
+
+        <main class="space-y-16">
+
+            <section id="challenge" class="bg-white rounded-lg shadow-lg p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center md:text-left">
+                        <h2 class="text-3xl font-bold mb-4">O Desafio</h2>
+                        <p class="text-gray-600 leading-relaxed">
+                            A missão era transformar uma conexão de internet básica em uma rede corporativa organizada, segura e eficiente, projetada para suportar o crescimento do negócio e garantir a estabilidade para todos os colaboradores.
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-8xl md:text-9xl kpi-number">15</span>
+                        <p class="text-2xl font-bold text-gray-700 mt-2">Utilizadores Suportados</p>
+                        <p class="text-sm text-gray-500">(e preparada para mais)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="architecture">
+                <h2 class="text-3xl font-bold text-center mb-10">Arquitetura da Rede</h2>
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                        Foi desenhado um diagrama lógico para visualizar a estrutura da rede, garantindo uma gestão centralizada e uma clara separação dos componentes chave.
+                    </p>
+                    <div class="relative flex flex-col items-center p-4 h-[450px] md:h-[300px]">
+                        <div class="flowchart-node">🌐 Internet</div>
+                        <div class="flowchart-line w-1 h-8 top-16"></div>
+                        <div class="flowchart-node absolute top-24">📡 Roteador Central</div>
+                        <div class="flowchart-line w-1 h-8 top-40"></div>
+                        <div class="flowchart-node absolute top-48">🔄 Switch Core</div>
+                        <div class="flowchart-line w-[80%] md:w-[60%] h-1 top-60"></div>
+                        <div class="flowchart-line w-1 h-8 top-60 left-1/2 -translate-x-1/2"></div>
+                        <div class="absolute top-68 w-full flex justify-around">
+                            <div class="flex flex-col items-center">
+                                <div class="flowchart-line w-1 h-8"></div>
+                                <div class="flowchart-node mt-8">💻 PC Vendas</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="flowchart-line w-1 h-8"></div>
+                                <div class="flowchart-node mt-8">🖨️ Impressora</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="flowchart-line w-1 h-8"></div>
+                                <div class="flowchart-node mt-8">🖥️ Servidor</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="process">
+                <h2 class="text-3xl font-bold text-center mb-10">Fases do Projeto</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-8 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold mb-4">Uma Abordagem Metódica</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            O projeto foi dividido em quatro fases distintas, desde o levantamento de requisitos até a documentação final. Esta abordagem garantiu que todos os aspetos fossem considerados e que o resultado final atendesse a todas as expectativas.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center"><span class="font-bold text-lg text-[#118AB2] w-8">1.</span><span>Planeamento e Desenho</span></div>
+                            <div class="flex items-center"><span class="font-bold text-lg text-[#06D6A0] w-8">2.</span><span>Configuração dos Equipamentos</span></div>
+                            <div class="flex items-center"><span class="font-bold text-lg text-[#FFD166] w-8">3.</span><span>Testes e Verificação</span></div>
+                            <div class="flex items-center"><span class="font-bold text-lg text-[#FF6B6B] w-8">4.</span><span>Documentação Final</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-xl font-bold text-center mb-4">Distribuição do Esforço</h3>
+                        <div class="chart-container">
+                            <canvas id="processChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="technologies">
+                <h2 class="text-3xl font-bold text-center mb-10">Tecnologias e Conceitos Aplicados</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-xl font-bold mb-3">DHCP</h3>
+                        <p class="text-gray-600 mb-4">Configurado para alocar endereços IP automaticamente, simplificando a gestão da rede e a conexão de novos dispositivos.</p>
+                        <div class="chart-container h-64">
+                            <canvas id="dhcpChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-xl font-bold mb-3">NAT</h3>
+                        <p class="text-gray-600">Implementado para permitir que múltiplos dispositivos na rede local partilhem um único endereço IP público para aceder à Internet de forma segura.</p>
+                        <div class="text-6xl text-center mt-12 p-4">
+                            <span>💻🔄</span>
+                            <span class="text-3xl mx-2 text-[#118AB2]">➔</span>
+                            <span>🌐</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h3 class="text-xl font-bold mb-3">VLANs</h3>
+                        <p class="text-gray-600">Conceito utilizado para segmentar a rede em sub-redes virtuais (ex: Vendas, Gestão), aumentando a segurança e otimizando o tráfego.</p>
+                        <div class="text-6xl text-center mt-12 p-4">
+                             <span>🏢</span>
+                            <span class="text-3xl mx-2 text-[#06D6A0]">➔</span>
+                            <span> 📂</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 py-8 border-t">
+            <p class="text-gray-500">Projeto de Portfólio por Zacarias Fernando de Oliveira</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            }
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        };
+        
+        const colors = {
+            blue: '#118AB2',
+            green: '#06D6A0',
+            yellow: '#FFD166',
+            red: '#FF6B6B',
+            dark: '#073B4C',
+            lightGray: '#E5E7EB'
+        };
+
+        const processChartCtx = document.getElementById('processChart').getContext('2d');
+        new Chart(processChartCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Planeamento', 'Configuração', 'Testes', 'Documentação'].map(wrapLabel),
+                datasets: [{
+                    label: '% de Esforço',
+                    data: [40, 30, 20, 10],
+                    backgroundColor: [colors.blue, colors.green, colors.yellow, colors.red],
+                    borderColor: colors.dark,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                },
+                scales: {
+                    x: { ticks: { callback: value => value + "%" } }
+                }
+            }
+        });
+
+        const dhcpChartCtx = document.getElementById('dhcpChart').getContext('2d');
+        new Chart(dhcpChartCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['IPs Utilizados', 'IPs Disponíveis'],
+                datasets: [{
+                    data: [15, 239],
+                    backgroundColor: [colors.blue, colors.lightGray],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                },
+                cutout: '60%'
+            }
+        });
+    </script>
+</body>
+</html>
+ 
